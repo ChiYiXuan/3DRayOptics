@@ -1,95 +1,146 @@
-# Lumen3D · 三维射线光学工作台
+# Lumen3D
 
-Lumen3D 是一个便携、可拖拽、参数化的三维几何射线光学模拟器。核心应用全部可以离线运行：光线追迹、透镜、反射镜、棱镜、分束器、光栅、检测屏和光谱扫描都实现在浏览器端。
+**Lumen3D** is a portable, drag-and-drop 3D geometric ray optics studio. It supports real-time ray tracing through mirrors, lenses, prisms, beam splitters, diffraction gratings, apertures and detectors in a full 3D scene.
 
-这个仓库包含三个相互独立、可以分别使用的部分：
+![Lumen3D AI interface](Lumen3D-AI/docs/screenshot.png)
 
-| 目录 | 内容 |
+## Repository layout
+
+| Directory | Purpose |
 |---|---|
-| [`Lumen3D/`](Lumen3D/README.md) | 核心模拟器：不包含在线 AI，不发起网络请求 |
-| [`Lumen3D-AI/`](Lumen3D-AI/README.md) | 带 AI 光路助手的版本：模型通过工具读取和修改当前场景 |
-| [`lumen3d-skill/`](lumen3d-skill/SKILL.md) | 给 DeepSeek Harness Agent 使用的光路 DSL 技能，可独立安装 |
+| [`Lumen3D/`](Lumen3D/README.md) | Core simulator. Offline, single-file, no online AI or network requests. |
+| [`Lumen3D-AI/`](Lumen3D-AI/README.md) | AI-enabled edition with an in-page optical assistant. Bring your own API key. |
+| [`lumen3d-skill/`](lumen3d-skill/SKILL.md) | Separate DeepSeek Harness skill for building and validating optical scenes from natural language. |
+| [`lumen3d.cmd`](lumen3d.cmd) / [`lumen3d.sh`](lumen3d.sh) | Convenience wrappers for the skill CLI. |
 
-## 快速开始
+## Highlights
 
-### 直接使用
+- Interactive 3D camera, drag-and-drop components, translate and rotate gizmos.
+- Single ray, collimated beam, broadband beam, point source and cone source.
+- Rectangular or circular plane mirrors; spherical, parabolic and ideal mirrors; silver reflective surfaces.
+- Spherical, aspherical, cylindrical and ideal lenses; ball lenses, prisms, GRIN rods and freeform glass.
+- Plate or cube beam splitters, dichroic mirrors, gratings, apertures and blockers.
+- Single-sided detector screens with live heat maps, centroid, RMS radius and power statistics.
+- High-density spectral scans, quasi-continuous spectrum approximation and CSV export.
+- Real-time parameter sweeps: rotation about world/local axes or a reference-plane axis, forward, bounce or continuous loops, with pause and automatic pose restore.
+- Component groups with absolute world axes or a reference component's local axes.
+- Temporary ghost mode: keep a component visible as a translucent annotation while excluding it from tracing.
+- Collapsible component library and multi-selection in the layer list.
+- Optical bench, presets, local file save/open, undo/redo and PNG export.
 
-打开 [`Lumen3D/index.html`](Lumen3D/index.html) 即可运行，不需要服务器。需要构建或测试时：
+## Quick start
+
+Requirements: Node.js 18+ for building and development. The built single-file applications can be opened directly in a modern WebGL2 browser without Node.js.
+
+### Lumen3D core
 
 ```bash
 cd Lumen3D
 npm install
 npm test
+npm run build
 npm start
 ```
 
-`npm start` 会启动本地静态预览服务器。
+Open `http://127.0.0.1:8787` or open [`Lumen3D/index.html`](Lumen3D/index.html) directly. The core application is fully offline and contains no API key or online AI.
 
-### AI 版本
+### Lumen3D-AI
 
 ```bash
 cd Lumen3D-AI
 npm install
+npm test
 npm run build
 npm start
 ```
 
-打开页面后，在 AI 面板中手动填写自己的 API Key、接口地址和模型。默认接口是 DeepSeek Chat Completions；Key 只保存在当前浏览器的 `localStorage`。
+Open the local URL printed by `npm start`. The AI assistant is in the lower-left of the interface.
 
-**不要把 API Key 写入仓库、前端静态文件或公开网站。** 公开部署请使用自己的后端代理，并加登录、限流和每日预算。详见 [SECURITY.md](SECURITY.md)。
+## Using the AI assistant with your own API key
 
-### Skill
+Lumen3D-AI is **bring-your-own-key**. No API key is bundled with this repository, and the AI assistant has no service-side proxy included.
 
-从仓库根目录运行：
+1. Open the AI assistant panel in `Lumen3D-AI`.
+2. Open its model settings (the settings/sliders control in the assistant panel).
+3. Enter:
+   - **API key**: your own provider key.
+   - **Endpoint**: an OpenAI-compatible chat-completions endpoint.
+   - **Model**: a tool-calling model supported by that provider.
+4. Save the settings and start a conversation.
+
+### Default DeepSeek configuration
+
+| Field | Value |
+|---|---|
+| Endpoint | `https://api.deepseek.com/chat/completions` |
+| Model | `deepseek-chat` |
+| API key | Your own key from the DeepSeek platform |
+
+Create or manage a key in the provider's API-key console, then enter it in the assistant settings. The key is stored only in this browser's `localStorage` (`lumen3d.ai.v1`) and is not included in scene files or the repository.
+
+### Other API providers
+
+Use any OpenAI-compatible chat-completions endpoint that supports streaming responses and function/tool calling. Enter its endpoint, model name and key in the same settings panel. The endpoint must allow cross-origin browser requests (CORS) from the page's origin. If the provider does not allow browser CORS, use a small server-side proxy and point the endpoint field at that proxy.
+
+The model is restricted to scene tools: read scene, query component catalog, add/update/remove/clear components, and trace the current scene. It has no tool for reading project files or running system commands.
+
+### AI key security
+
+**Never put an API key in a public GitHub repository, a static JavaScript file, a screenshot or a public web page.** A key in a browser build can be extracted by anyone.
+
+For a public multi-user deployment:
+
+1. Do not put the provider key in `index.html` or any asset.
+2. Put the key in a server-side environment variable.
+3. Expose a backend proxy with authentication, rate limits, daily budgets, timeouts and request auditing.
+4. Point the assistant's endpoint setting at your proxy.
+
+To remove a locally stored key, clear the assistant settings or clear site data for the page. If a key was ever exposed, revoke and rotate it immediately; deleting a file alone is not enough.
+
+See [SECURITY.md](SECURITY.md) for the full policy.
+
+## Skill CLI
+
+The skill is independent of the in-page AI assistant. From the repository root:
 
 ```powershell
 .\lumen3d.cmd root
-.\lumen3d.cmd build Lumen3D\scenes\demo.lm3d -o Lumen3D\scenes\demo.lumen3d.json
+.\lumen3d.cmd types prism
+.\lumen3d.cmd build Lumen3D\scenes\michelson.lm3d -o Lumen3D\scenes\michelson.lumen3d.json
+.\lumen3d.cmd trace Lumen3D\scenes\michelson.lumen3d.json
+.\lumen3d.cmd preview Lumen3D\scenes\michelson.lumen3d.json
 ```
 
-Linux/macOS 使用 `./lumen3d.sh`。Skill 默认指向同级的 `Lumen3D/`，也可以用 `LUMEN3D_HOME` 指定其他模拟器目录。它让 Agent 用紧凑 DSL 描述光路，编译成场景 JSON，做无界面追迹校验，再生成 `#scene=` 预览链接。
+On Linux/macOS use `./lumen3d.sh`. The skill resolves the simulator at `Lumen3D/`; set `LUMEN3D_HOME` to override.
 
-## 功能概览
+The skill converts a compact scene DSL into a validated Lumen3D JSON scene, traces it headlessly and produces a `#scene=` preview URL. It is intended for DeepSeek Harness and other agents that can read `lumen3d-skill/SKILL.md`.
 
-- 三维自由相机、拖拽元件、移动/旋转手柄
-- 单光线、平行光、宽谱、点光源、锥形光源
-- 平面镜、球面镜/抛物面镜、理想镜、棱镜、分束镜（平板/立方体）、圆形平面镜和理想透镜
-- 球面/非球面/柱面/理想透镜、GRIN 棒、自由曲面玻璃
-- 衍射光栅、光阑、挡板、检测屏
-- 实时检测热图、质心/RMS/功率统计、光谱扫描
-- 参数扫描和实时往返扫描
-- 元件组合、绝对/参考坐标轴
-- 临时隐身元件
-- 折叠元件库、批量图层操作
-- AI 光路助手（仅在 `Lumen3D-AI` 中）
+## Development and tests
 
-## 开发和验证
-
-需要 Node.js 18+。两个应用分别执行：
+Each application has its own `package.json`, build script and tests. Both use esbuild and Three.js and produce a single self-contained HTML file plus a copy in `dist/`.
 
 ```bash
-cd Lumen3D       # 或 Lumen3D-AI
+cd Lumen3D       # or Lumen3D-AI
 npm install
-npm run build
 npm test
+npm run build
 ```
 
-核心测试共 57 项；在 `Lumen3D` 中运行 Skill DSL 测试时为 65 项。构建产物会写入各自目录的 `index.html` 和 `dist/Lumen3D.html`。
+- Core + skill suite: 65 tests (28 engine, 19 beam/tracing, 10 lens, 8 skill DSL).
+- AI edition: 57 tests (28 engine, 19 beam/tracing, 10 lens).
 
-更多细节：
+There are no runtime dependencies on CDNs or remote services in the core application. The AI edition makes network requests only after the user configures an API endpoint and sends a message.
 
-- [贡献指南](CONTRIBUTING.md)
-- [安全策略](SECURITY.md)
-- [Lumen3D 使用说明](Lumen3D/README.md)
-- [Lumen3D-AI 使用说明](Lumen3D-AI/README.md)
-- [第三方组件声明](Lumen3D/THIRD_PARTY_NOTICES.md)
+## Documentation
 
-## 开源发布说明
-
-当前私有仓库的历史里保留了早期开发快照和早期工作区文件。**不要把当前私有仓库直接切换为公开**；建议把清理后的 `public-release` 分支推送到一个全新的公开仓库，或对历史做彻底重写。
-
-`public-release` 是一个干净的 orphan 快照，不应包含任何 API Key、部署私钥、服务器开关脚本或本地配置。
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Lumen3D core README](Lumen3D/README.md)
+- [Lumen3D-AI README](Lumen3D-AI/README.md)
+- [Third-party notices](Lumen3D/THIRD_PARTY_NOTICES.md)
 
 ## License
 
-Lumen3D 源代码采用 MIT License，见 [LICENSE](LICENSE)。
+MIT License. See [LICENSE](LICENSE).
+
+Third-party components retain their own licenses; see the notices in the application directories.

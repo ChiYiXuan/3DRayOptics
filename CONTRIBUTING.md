@@ -1,15 +1,15 @@
 # Contributing
 
-## 环境
+## Requirements
 
 - Node.js 18+
 - npm
-- Windows / Linux / macOS
-- 浏览器：Chrome、Edge 或其他支持 WebGL2 的现代浏览器
+- Windows, Linux or macOS
+- A modern WebGL2 browser (Chrome, Edge, Firefox or Safari)
 
-## 开发
+## Development
 
-核心应用：
+Core application:
 
 ```bash
 cd Lumen3D
@@ -18,7 +18,7 @@ npm run build
 npm test
 ```
 
-AI 应用：
+AI edition:
 
 ```bash
 cd Lumen3D-AI
@@ -27,24 +27,24 @@ npm run build
 npm test
 ```
 
-`npm run build` 会更新 `index.html` 和 `dist/Lumen3D.html`。提交前请确保测试通过，并检查生成文件没有带入本地路径或密钥。
+`npm run build` updates `index.html` and `dist/Lumen3D.html`. Before committing, make sure tests pass and the generated files contain no local paths or credentials.
 
-## 修改约定
+## Conventions
 
-- 保持单文件构建可用；不要把运行时依赖改成 CDN。
-- UI 改动尽量沿用现有 CSS 变量和酸柠主题。
-- 光线追迹/光学参数改动请同时补充或更新 `test/` 中的回归测试。
-- 不要把 `node_modules`、临时截图、`.probe`、本机配置、API Key 或部署私钥提交到仓库。
-- AI 相关改动只修改场景工具；不要给模型增加文件系统或系统命令工具。
-- 修改 Skill 时同时检查 `lumen3d-skill/scripts/dsl.mjs` 和 `Lumen3D/test/skill.test.mjs`。
+- Keep the single-file build working; do not turn runtime dependencies into CDN requests.
+- Reuse existing CSS variables and the Obsidian Lime theme for UI changes.
+- Optical tracing or parameter changes should include or update regression tests in `test/`.
+- Never commit `node_modules`, temporary screenshots, `.probe` files, local configuration, API keys or deployment keys.
+- AI changes should keep the model restricted to scene tools; do not add filesystem or system-command tools.
+- When changing the skill, update `lumen3d-skill/scripts/dsl.mjs` and `Lumen3D/test/skill.test.mjs` together.
 
-## Pull Request
+## Pull requests
 
-请说明：
+Please describe:
 
-1. 改了什么、为什么需要；
-2. 运行了哪些测试；
-3. 是否影响旧场景兼容性；
-4. 是否涉及安全边界（网络、API Key、文件访问）。
+1. What changed and why it is needed.
+2. Which tests were run.
+3. Whether existing scenes remain compatible.
+4. Any security-boundary impact (network, API key, file access).
 
-不要在 PR 描述中粘贴密钥或服务器地址。
+Do not paste keys or private server addresses into a PR description.
