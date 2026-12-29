@@ -1,0 +1,23 @@
+{
+  "name": "lumen3d-ray-optics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumen3D — a portable, drag-and-drop 3D geometric ray optics studio",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/engine.test.mjs && node test/beam.test.mjs && node test/lens.test.mjs && node test/skill.test.mjs",
+    "start": "node serve.mjs",
+    "optics": "node .dsh/skills/lumen3d-optics/scripts/lumen3d.mjs",
+    "install-skill": "node ../lumen3d-skill/install.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  }
+}

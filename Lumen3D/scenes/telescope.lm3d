@@ -1,0 +1,7 @@
+@name 开普勒望远镜
+@camera 28,22,-26>0,4.5,0
+
+beam "远处平行光" 0,-18 dir=0,0,1 w=4.6 count=8 wl=570
+lens-ideal "物镜 f=12" 0,-8 f=12 w=7.5 h=7.5
+lens-ideal "目镜 f=4" 0,8 f=4 w=7.5 h=7.5
+detector "观察屏" 0,17.5 look=0,4.35,0 w=10 h=8

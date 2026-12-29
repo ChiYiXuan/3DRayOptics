@@ -1,0 +1,308 @@
+{
+  "app": "Lumen3D",
+  "version": 1,
+  "name": "二维振镜爬高4f回射光路",
+  "objects": [
+    {
+      "id": "o_1",
+      "type": "source-beam",
+      "name": "单色光 780nm",
+      "x": 15,
+      "y": 4.35,
+      "z": -5,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "shape": "disk",
+        "width": 0.2,
+        "height": 7.5,
+        "count": 20,
+        "divergence": 0,
+        "spectrum": "mono",
+        "wavelength": 780,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.55
+      }
+    },
+    {
+      "id": "o_2",
+      "type": "mirror-plane",
+      "name": "准直镜1",
+      "x": 15,
+      "y": 4.35,
+      "z": 5,
+      "rx": 0,
+      "ry": 45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_3",
+      "type": "mirror-plane",
+      "name": "准直镜2",
+      "x": 0,
+      "y": 4.35,
+      "z": 5,
+      "rx": 0,
+      "ry": -45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_4",
+      "type": "mirror-plane",
+      "name": "振镜X（下）",
+      "x": 0,
+      "y": 4.35,
+      "z": -3,
+      "rx": 135,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 4,
+        "height": 4,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_5",
+      "type": "mirror-plane",
+      "name": "振镜Y（上）",
+      "x": 0,
+      "y": 10.35,
+      "z": -3,
+      "rx": -90,
+      "ry": 45,
+      "rz": 45,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 4,
+        "height": 4,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_6",
+      "type": "mirror-plane",
+      "name": "折转镜",
+      "x": -6,
+      "y": 10.35,
+      "z": -3,
+      "rx": 180,
+      "ry": -45,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_7",
+      "type": "lens-ideal",
+      "name": "4f-L1 f=15",
+      "x": -6,
+      "y": 10.35,
+      "z": 6,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "focalLength": 15
+      }
+    },
+    {
+      "id": "o_8",
+      "type": "aperture",
+      "name": "光阑 2",
+      "x": -6,
+      "y": 10.35,
+      "z": 16,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 10,
+        "height": 8,
+        "holeDiameter": 0.2
+      }
+    },
+    {
+      "id": "o_9",
+      "type": "mirror-plane",
+      "name": "平移镜1",
+      "x": -6,
+      "y": 10.35,
+      "z": 27,
+      "rx": 0,
+      "ry": 45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 7,
+        "height": 7,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_10",
+      "type": "mirror-plane",
+      "name": "平移镜2",
+      "x": -14,
+      "y": 10.35,
+      "z": 27,
+      "rx": 180,
+      "ry": -45,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 7,
+        "height": 7,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_11",
+      "type": "mirror-plane",
+      "name": "折转镜2",
+      "x": -14,
+      "y": 10.35,
+      "z": 36,
+      "rx": 0,
+      "ry": -45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_12",
+      "type": "lens-ideal",
+      "name": "4f-L2 f=30",
+      "x": -7,
+      "y": 10.35,
+      "z": 36,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "focalLength": 30
+      }
+    },
+    {
+      "id": "o_13",
+      "type": "splitter",
+      "name": "BS 50/50",
+      "x": 3,
+      "y": 10.35,
+      "z": 36,
+      "rx": -180,
+      "ry": 45,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 4,
+        "height": 4,
+        "transmission": 0.5,
+        "dichroic": false,
+        "wavelength": 532,
+        "bandwidth": 36
+      }
+    },
+    {
+      "id": "o_14",
+      "type": "aperture",
+      "name": "光阑 1",
+      "x": 11.4,
+      "y": 10.35,
+      "z": 36,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 10,
+        "height": 8,
+        "holeDiameter": 0.2
+      }
+    },
+    {
+      "id": "o_15",
+      "type": "mirror-plane",
+      "name": "回射镜",
+      "x": 3,
+      "y": 10.35,
+      "z": 56,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_16",
+      "type": "detector",
+      "name": "回程屏",
+      "x": 3,
+      "y": 10.35,
+      "z": 20,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 10,
+        "height": 8,
+        "showGrid": true,
+        "showHeatmap": true
+      }
+    }
+  ]
+}

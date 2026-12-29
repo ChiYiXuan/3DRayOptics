@@ -1,0 +1,14 @@
+node_modules/
+.tmp/
+.downloads/
+*.log
+test-*.mjs
+shot-*.png
+debug-*.mjs
+recover.py
+inspect.py
+crop.py
+crop-*.png
+detector-canvas.png
+test-scene.json
+.DS_Store

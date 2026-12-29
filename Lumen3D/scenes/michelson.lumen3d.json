@@ -1,0 +1,122 @@
+{
+  "app": "Lumen3D",
+  "version": 1,
+  "name": "迈克尔逊干涉仪",
+  "camera": {
+    "pos": [
+      26,
+      20,
+      -26
+    ],
+    "target": [
+      0,
+      4,
+      0
+    ]
+  },
+  "objects": [
+    {
+      "id": "o_1",
+      "type": "source-beam",
+      "name": "激光",
+      "x": 0,
+      "y": 4.35,
+      "z": -12,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "shape": "disk",
+        "width": 2,
+        "height": 7.5,
+        "count": 5,
+        "divergence": 0,
+        "spectrum": "mono",
+        "wavelength": 532,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.55
+      }
+    },
+    {
+      "id": "o_2",
+      "type": "splitter",
+      "name": "分束镜",
+      "x": 0,
+      "y": 4.35,
+      "z": 0,
+      "rx": 0,
+      "ry": 45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "transmission": 0.5,
+        "dichroic": false,
+        "wavelength": 532,
+        "bandwidth": 36
+      }
+    },
+    {
+      "id": "o_3",
+      "type": "mirror-plane",
+      "name": "M1",
+      "x": -10,
+      "y": 4.35,
+      "z": 0,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_4",
+      "type": "mirror-plane",
+      "name": "M2",
+      "x": 0,
+      "y": 4.35,
+      "z": 12,
+      "rx": 180,
+      "ry": 0,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "reflectivity": 0.96
+      }
+    },
+    {
+      "id": "o_5",
+      "type": "detector",
+      "name": "干涉屏",
+      "x": 12,
+      "y": 4.35,
+      "z": 0,
+      "rx": 0,
+      "ry": -90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 6,
+        "showGrid": true,
+        "showHeatmap": true
+      }
+    }
+  ]
+}

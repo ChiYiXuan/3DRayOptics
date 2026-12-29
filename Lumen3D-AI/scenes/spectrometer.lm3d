@@ -1,0 +1,6 @@
+@name 棱镜光谱仪
+@camera 27,22,-24>-4,5,4
+
+beam "白光" 0,-14.5 dir=0,0,1 shape=rect w=2.6 h=4.2 count=5 spec=white
+prism "色散棱镜" 0,0 dir=0,0,-1 apex=40 size=10 h=7 n=1.58 disp=.038
+detector "光谱屏" -12.2,15.4 dir=.55,0,-.835 w=20 h=11

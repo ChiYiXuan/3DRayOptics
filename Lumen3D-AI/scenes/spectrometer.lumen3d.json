@@ -1,0 +1,85 @@
+{
+  "app": "Lumen3D",
+  "version": 1,
+  "name": "棱镜光谱仪",
+  "camera": {
+    "pos": [
+      27,
+      22,
+      -24
+    ],
+    "target": [
+      -4,
+      5,
+      4
+    ]
+  },
+  "objects": [
+    {
+      "id": "o_1",
+      "type": "source-beam",
+      "name": "白光",
+      "x": 0,
+      "y": 4.35,
+      "z": -14.5,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "shape": "rect",
+        "width": 2.6,
+        "height": 4.2,
+        "count": 5,
+        "divergence": 0,
+        "spectrum": "white",
+        "wavelength": 532,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.55
+      }
+    },
+    {
+      "id": "o_2",
+      "type": "prism",
+      "name": "色散棱镜",
+      "x": 0,
+      "y": 4.35,
+      "z": 0,
+      "rx": 180,
+      "ry": 0,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "size": 10,
+        "height": 7,
+        "apexAngle": 40,
+        "n": 1.58,
+        "dispersion": 0.038
+      }
+    },
+    {
+      "id": "o_3",
+      "type": "detector",
+      "name": "光谱屏",
+      "x": -12.2,
+      "y": 4.35,
+      "z": 15.4,
+      "rx": -180,
+      "ry": 33.372,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 20,
+        "height": 11,
+        "showGrid": true,
+        "showHeatmap": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+@name 二维振镜爬高4f回射光路
+@plane 4.35
+beam "单色光 780nm" 15,-5 dir=0,0,1 w=0.2 count=20 wl=780
+mirror "准直镜1" 15,5 dir=1,0,1 w=6 h=6
+mirror "准直镜2" 0,5 dir=-1,0,1 w=6 h=6
+mirror "振镜X（下）" 0,4.35,-3 dir=0,-1,-1 w=4 h=4
+mirror "振镜Y（上）" 0,10.35,-3 dir=1,1,0 w=4 h=4
+mirror "折转镜" -6,10.35,-3 dir=-1,0,-1 w=6 h=6
+ideal-lens "4f-L1 f=15" -6,10.35,6 w=6 h=6 f=15
+aperture "光阑 2" -6,10.35,16 w=10 h=8 hole=0.2
+mirror "平移镜1" -6,10.35,27 dir=1,0,1 w=7 h=7
+mirror "平移镜2" -14,10.35,27 dir=-1,0,-1 w=7 h=7
+mirror "折转镜2" -14,10.35,36 dir=-1,0,1 w=6 h=6
+ideal-lens "4f-L2 f=30" -7,10.35,36 dir=1,0,0 w=6 h=6 f=30
+splitter "BS 50/50" 3,10.35,36 dir=1,0,-1 w=4 h=4 trans=0.5
+aperture "光阑 1" 11.4,10.35,36 dir=1,0,0 w=10 h=8 hole=0.2
+mirror "回射镜" 3,10.35,56 dir=0,0,1 w=6 h=6
+detector "回程屏" 3,10.35,20 look=3,10.35,36 w=10 h=8

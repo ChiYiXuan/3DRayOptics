@@ -1,0 +1,8 @@
+@name 迈克尔逊干涉仪
+@camera 26,20,-26>0,4,0
+
+beam "激光" 0,-12 dir=0,0,1 w=2 count=5 wl=532
+splitter "分束镜" 0,0 dir=1,0,1 trans=.5
+mirror "M1" -10,0 dir=1,0,0
+mirror "M2" 0,12 dir=0,0,-1
+detector "干涉屏" 12,0 look=0,4.35,0 w=8 h=6

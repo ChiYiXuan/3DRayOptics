@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+  Lumen3D — a portable 3D geometric ray optics studio.
+  Copyright (c) 2026 Lumen3D contributors. MIT License.
+
+  This single file bundles Three.js r180 and its addons.
+
+  Three.js: Copyright © 2010-2025 three.js authors, MIT License.
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+  Full notices: THIRD_PARTY_NOTICES.md in the Lumen3D distribution.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b08'/%3E%3Cpath d='M32 10 55 51H9Z' fill='none' stroke='%23d7ff52' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M4 37h20l10-5 18-15M24 37h24M24 37l12 8 13 9' fill='none' stroke='%23d7ff52' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='37' r='3' fill='%23d7ff52'/%3E%3C/svg%3E" />
+  <title>Lumen3D · 3D 射线光学工作台</title>
+  <meta name="description" content="Lumen3D — 便携、可拖拽、参数化的三维几何射线光学模拟器。" />
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport" aria-label="三维光学场景"></div>
+    <div id="vignette"></div>
+
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="btn-palette" data-icon="layers" title="元件库" aria-label="打开元件库"></button>
+      <div class="brand" id="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5.2 34.2 31.8H5.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M1.5 21.6h13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14.7 21.6 22.2 18.8 34 9.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M14.7 21.6h21.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-opacity=".62"/>
+            <path d="M14.7 21.6 23.8 25.2 34.5 31" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-opacity=".35"/>
+            <circle cx="14.7" cy="21.6" r="1.9" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">LUMEN<span>3D</span></div>
+          <div class="brand-sub">3D RAY OPTICS</div>
+        </div>
+      </div>
+
+      <div class="scene-meta">
+        <span class="scene-dot" id="scene-dot" title="场景尚未保存到文件"></span>
+        <input id="scene-name" class="scene-name" value="未命名场景" maxlength="60" spellcheck="false" aria-label="场景名称" />
+        <span class="saved-indicator" id="saved-indicator">自动保存</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="history-group">
+          <button class="icon-btn" id="btn-undo" data-icon="undo" title="撤销 (Ctrl+Z)"></button>
+          <button class="icon-btn" id="btn-redo" data-icon="redo" title="重做 (Ctrl+Shift+Z)"></button>
+        </div>
+        <span class="top-sep"></span>
+        <button class="tb-btn" id="btn-presets"><span data-icon="layers"></span><span>示例</span><span class="chev" data-icon="chevron"></span></button>
+        <button class="tb-btn" id="btn-new" title="新建文件 (Ctrl+N)"><span data-icon="plus"></span><span>新建</span></button>
+        <button class="tb-btn" id="btn-open" title="打开文件 (Ctrl+O)"><span data-icon="folder"></span><span>打开</span></button>
+        <button class="tb-btn primary" id="btn-save" title="保存到文件 (Ctrl+S)"><span data-icon="save"></span><span>保存</span></button>
+        <button class="icon-btn" id="btn-export" data-icon="camera" title="导出与截图"></button>
+        <button class="icon-btn" id="btn-settings" data-icon="sliders" title="性能与显示阈值"></button>
+        <button class="icon-btn" id="btn-help" data-icon="help" title="帮助与快捷键"></button>
+        <button class="icon-btn mobile-only" id="btn-inspector" data-icon="layers" title="场景设置"></button>
+      </div>
+    </header>
+
+    <aside class="panel palette" id="palette">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">LIBRARY</div>
+          <h2>元件库</h2>
+        </div>
+        <div class="palette-actions">
+          <span class="count-badge" id="tool-count">26</span>
+          <button class="icon-btn small palette-collapse" id="btn-palette-collapse" data-icon="chevronLeft" title="收起元件库" aria-label="收起元件库"></button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" data-icon="focus"></span>
+        <input type="search" id="tool-search" placeholder="搜索元件…" autocomplete="off" />
+        <kbd>/</kbd>
+      </div>
+      <div class="tool-groups" id="tool-groups"></div>
+      <div class="palette-foot">
+        <span class="drag-glyph">⠿</span>
+        <span>拖入画布放置，点击快速添加</span>
+      </div>
+    </aside>
+    <button class="palette-tab" id="btn-palette-reopen" title="展开元件库" aria-label="展开元件库">
+      <span data-icon="chevronRight"></span><span>元件库</span>
+    </button>
+
+    <aside class="panel inspector" id="inspector">
+      <div id="inspector-content"></div>
+    </aside>
+
+    <div class="view-tools" id="view-tools">
+      <div class="view-seg" role="group" aria-label="视角">
+        <button class="view-btn active" data-view="perspective" title="透视视角">透视</button>
+        <button class="view-btn" data-view="top" title="顶视图">顶</button>
+        <button class="view-btn" data-view="front" title="前视图">前</button>
+        <button class="view-btn" data-view="side" title="侧视图">侧</button>
+      </div>
+      <div class="view-seg view-toggles">
+        <button class="icon-btn toggle active" data-toggle="grid" title="网格 (G)"><span data-icon="grid"></span></button>
+        <button class="icon-btn toggle active" data-toggle="labels" title="标签 (L)"><span data-icon="eye"></span></button>
+        <button class="icon-btn toggle active" data-toggle="rays" title="光线">✦</button>
+        <button class="icon-btn toggle active" data-toggle="glow" title="辉光">◉</button>
+      </div>
+      <button class="icon-btn" id="btn-reset-view" title="重置视角" data-icon="reset"></button>
+    </div>
+
+    <div class="transform-dock" id="transform-dock">
+      <button class="dock-btn active" data-mode="translate"><span data-icon="move"></span><span>移动</span><kbd>W</kbd></button>
+      <button class="dock-btn" data-mode="rotate"><span data-icon="rotate"></span><span>旋转</span><kbd>E</kbd></button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn" id="btn-focus"><span data-icon="focus"></span><span>聚焦</span><kbd>F</kbd></button>
+      <button class="dock-btn danger" id="btn-delete"><span data-icon="trash"></span><span>删除</span><kbd>Del</kbd></button>
+    </div>
+
+    <div class="empty-hint" id="empty-hint">
+      <div class="empty-orbit">
+        <span></span><span></span><span></span>
+        <div class="empty-core"></div>
+      </div>
+      <h3>从一束光开始</h3>
+      <p>从左侧拖入光学元件，或载入一个示例场景。<br/>左键旋转 · 右键平移 · 滚轮缩放</p>
+      <button class="ghost-btn" id="empty-preset">浏览示例</button>
+    </div>
+
+    <div class="statusbar">
+      <div class="status-left">
+        <span class="status-pill"><i class="live-dot"></i><span id="status-mode">空闲</span></span>
+        <span class="status-sep"></span>
+        <span id="status-hint">拖拽或点击元件以添加 · 拖动元件移动，Shift+拖动改变高度，Alt+拖动旋转</span>
+      </div>
+      <div class="status-right">
+        <span><b id="stat-objects">0</b> 元件</span>
+        <span><b id="stat-rays">0</b> 线段</span>
+        <span><b id="stat-fps">—</b> FPS</span>
+        <span class="scale-chip">1 格 = 1 cm</span>
+      </div>
+    </div>
+
+    <div class="popover preset-menu" id="preset-menu">
+      <div class="popover-head">
+        <div><div class="eyebrow">SCENES</div><h3>示例场景</h3></div>
+        <button class="icon-btn small" data-close="preset-menu" data-icon="close"></button>
+      </div>
+      <div class="preset-list" id="preset-list"></div>
+      <div class="popover-foot">载入示例会替换当前场景，可用 Ctrl+Z 撤销。</div>
+    </div>
+
+    <div class="popover export-menu" id="export-menu">
+      <div class="popover-head">
+        <div><div class="eyebrow">EXPORT</div><h3>导出</h3></div>
+        <button class="icon-btn small" data-close="export-menu" data-icon="close"></button>
+      </div>
+      <button class="menu-row" id="btn-export-png"><span data-icon="camera"></span><span><b>场景截图</b><small>PNG，不含界面元素</small></span></button>
+      <button class="menu-row" id="btn-export-json"><span data-icon="save"></span><span><b>场景文件</b><small>可再次导入的 JSON</small></span></button>
+      <button class="menu-row" id="btn-export-csv"><span data-icon="detector"></span><span><b>检测屏数据</b><small>光斑坐标与波长 CSV</small></span></button>
+      <div class="popover-foot">所有数据均在本地生成，不会上传。</div>
+    </div>
+
+    <div class="drop-overlay" id="drop-overlay">
+      <div class="drop-card">
+        <div class="drop-icon">＋</div>
+        <div><b id="drop-title">放置元件</b><span>松开鼠标完成放置</span></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack"></div>
+    <input type="file" id="file-input" accept=".json,application/json" hidden />
+  </div>
+  <script>/*__JS__*/</script>
+</body>
+</html>

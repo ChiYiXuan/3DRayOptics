@@ -1,0 +1,31 @@
+# Dependencies and build tools
+node_modules/
+**/node_modules/
+.tmp/
+.downloads/
+*.log
+*.tmp
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+deepseek apikey.txt
+**/apikey/config.js
+scripts/.ssh/
+
+# Local experiments and generated artifacts
+.preview/
+.probe/
+**/.probe/
+preview-*.png
+shot-*.png
+test-*.mjs
+debug-*.mjs
+test-scene.json
+detector-canvas.png
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+@name 倒置荧光显微系统 671nm 激发 / 780nm 收集
+@plane 4.35
+
+# ---------- 激发光路：671 nm 激光 ----------
+beam "671nm 激光" -40,-13 dir=1,0,0 w=1.2 count=5 wl=671 bright=.85
+lens-ideal "扩束镜 L1 f=4" -32,-13 dir=1,0,0 f=4 w=4 h=4
+lens-ideal "扩束镜 L2 f=12" -16,-13 dir=1,0,0 f=12 w=6 h=6
+dichroic "DM1 二向色镜" 0,-13 dir=-1,0,1 wl=671 bandwidth=40 trans=0 w=8 h=8
+lens-ideal "物镜 f=8" 0,-8 dir=0,0,1 f=8 w=6 h=6
+
+# ---------- 样品与 780 nm 荧光 ----------
+label "样品 780nm" 2,0.9,0.4 label="样品 / 780nm" size=.8
+source-cone "780nm 荧光" 0,0 dir=0,0,-1 angle=15 count=120 wl=780 bright=.75
+blocker-plane "激发光阱" 0,6 dir=0,0,-1 w=12 h=12
+
+# ---------- 收集光路：780 nm 荧光 ----------
+dichroic "DM2 发射滤光片" 0,-17 dir=-1,0,1 wl=671 bandwidth=40 trans=.02 w=8 h=8
+blocker-plane "671 光阱" -8,-17 dir=1,0,0 w=6 h=6
+lens-ideal "管镜 f=10" 0,-24 dir=0,0,1 f=10 w=8 h=8
+detector "荧光检测屏" 0,-34 dir=0,0,1 w=12 h=9
+
+

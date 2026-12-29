@@ -1,0 +1,242 @@
+{
+  "app": "Lumen3D",
+  "version": 1,
+  "name": "倒置荧光显微系统 671nm 激发 / 780nm 收集",
+  "objects": [
+    {
+      "id": "o_1",
+      "type": "source-beam",
+      "name": "671nm 激光",
+      "x": -40,
+      "y": 4.35,
+      "z": -13,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "shape": "disk",
+        "width": 1.2,
+        "height": 7.5,
+        "count": 5,
+        "divergence": 0,
+        "spectrum": "mono",
+        "wavelength": 671,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.85
+      }
+    },
+    {
+      "id": "o_2",
+      "type": "lens-ideal",
+      "name": "扩束镜 L1 f=4",
+      "x": -32,
+      "y": 4.35,
+      "z": -13,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 4,
+        "height": 4,
+        "focalLength": 4
+      }
+    },
+    {
+      "id": "o_3",
+      "type": "lens-ideal",
+      "name": "扩束镜 L2 f=12",
+      "x": -16,
+      "y": 4.35,
+      "z": -13,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "focalLength": 12
+      }
+    },
+    {
+      "id": "o_4",
+      "type": "splitter",
+      "name": "DM1 二向色镜",
+      "x": 0,
+      "y": 4.35,
+      "z": -13,
+      "rx": 0,
+      "ry": -45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "transmission": 0,
+        "dichroic": true,
+        "wavelength": 671,
+        "bandwidth": 40
+      }
+    },
+    {
+      "id": "o_5",
+      "type": "lens-ideal",
+      "name": "物镜 f=8",
+      "x": 0,
+      "y": 4.35,
+      "z": -8,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6,
+        "focalLength": 8
+      }
+    },
+    {
+      "id": "o_6",
+      "type": "label",
+      "name": "样品 780nm",
+      "x": 2,
+      "y": 0.9,
+      "z": 0.4,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "label": "样品 / 780nm",
+        "size": 0.8
+      }
+    },
+    {
+      "id": "o_7",
+      "type": "source-cone",
+      "name": "780nm 荧光",
+      "x": 0,
+      "y": 4.35,
+      "z": 0,
+      "rx": 180,
+      "ry": 0,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "angle": 15,
+        "count": 120,
+        "spectrum": "mono",
+        "wavelength": 780,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.75
+      }
+    },
+    {
+      "id": "o_8",
+      "type": "blocker-plane",
+      "name": "激发光阱",
+      "x": 0,
+      "y": 4.35,
+      "z": 6,
+      "rx": 180,
+      "ry": 0,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "id": "o_9",
+      "type": "splitter",
+      "name": "DM2 发射滤光片",
+      "x": 0,
+      "y": 4.35,
+      "z": -17,
+      "rx": 0,
+      "ry": -45,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "transmission": 0.02,
+        "dichroic": true,
+        "wavelength": 671,
+        "bandwidth": 40
+      }
+    },
+    {
+      "id": "o_10",
+      "type": "blocker-plane",
+      "name": "671 光阱",
+      "x": -8,
+      "y": 4.35,
+      "z": -17,
+      "rx": 0,
+      "ry": 90,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "id": "o_11",
+      "type": "lens-ideal",
+      "name": "管镜 f=10",
+      "x": 0,
+      "y": 4.35,
+      "z": -24,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 8,
+        "height": 8,
+        "focalLength": 10
+      }
+    },
+    {
+      "id": "o_12",
+      "type": "detector",
+      "name": "荧光检测屏",
+      "x": 0,
+      "y": 4.35,
+      "z": -34,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 12,
+        "height": 9,
+        "showGrid": true,
+        "showHeatmap": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "app": "Lumen3D",
+  "version": 1,
+  "name": "开普勒望远镜",
+  "camera": {
+    "pos": [
+      28,
+      22,
+      -26
+    ],
+    "target": [
+      0,
+      4.5,
+      0
+    ]
+  },
+  "objects": [
+    {
+      "id": "o_1",
+      "type": "source-beam",
+      "name": "远处平行光",
+      "x": 0,
+      "y": 4.35,
+      "z": -18,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "shape": "disk",
+        "width": 4.6,
+        "height": 7.5,
+        "count": 8,
+        "divergence": 0,
+        "spectrum": "mono",
+        "wavelength": 570,
+        "wlStart": 380,
+        "wlEnd": 780,
+        "wlCount": 31,
+        "wlList": "450, 532, 633",
+        "brightness": 0.55
+      }
+    },
+    {
+      "id": "o_2",
+      "type": "lens-ideal",
+      "name": "物镜 f=12",
+      "x": 0,
+      "y": 4.35,
+      "z": -8,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 7.5,
+        "height": 7.5,
+        "focalLength": 12
+      }
+    },
+    {
+      "id": "o_3",
+      "type": "lens-ideal",
+      "name": "目镜 f=4",
+      "x": 0,
+      "y": 4.35,
+      "z": 8,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 7.5,
+        "height": 7.5,
+        "focalLength": 4
+      }
+    },
+    {
+      "id": "o_4",
+      "type": "detector",
+      "name": "观察屏",
+      "x": 0,
+      "y": 4.35,
+      "z": 17.5,
+      "rx": 180,
+      "ry": 0,
+      "rz": 180,
+      "visible": true,
+      "locked": false,
+      "params": {
+        "width": 10,
+        "height": 8,
+        "showGrid": true,
+        "showHeatmap": true
+      }
+    }
+  ]
+}

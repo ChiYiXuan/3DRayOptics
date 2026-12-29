@@ -1,0 +1,309 @@
+<!doctype html>
+<!--
+  Lumen3D — a portable 3D geometric ray optics studio.
+  Copyright (c) 2026 Lumen3D contributors. MIT License.
+
+  This single file bundles Three.js r180 and its addons.
+
+  Three.js: Copyright © 2010-2025 three.js authors, MIT License.
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+  Full notices: THIRD_PARTY_NOTICES.md in the Lumen3D distribution.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b08'/%3E%3Cpath d='M32 10 55 51H9Z' fill='none' stroke='%23d7ff52' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M4 37h20l10-5 18-15M24 37h24M24 37l12 8 13 9' fill='none' stroke='%23d7ff52' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='37' r='3' fill='%23d7ff52'/%3E%3C/svg%3E" />
+  <title>Lumen3D · 3D 射线光学工作台</title>
+  <meta name="description" content="Lumen3D — 便携、可拖拽、参数化的三维几何射线光学模拟器。" />
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport" aria-label="三维光学场景"></div>
+    <div id="vignette"></div>
+
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="btn-palette" data-icon="layers" title="元件库" aria-label="打开元件库"></button>
+      <div class="brand" id="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5.2 34.2 31.8H5.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M1.5 21.6h13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14.7 21.6 22.2 18.8 34 9.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M14.7 21.6h21.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-opacity=".62"/>
+            <path d="M14.7 21.6 23.8 25.2 34.5 31" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-opacity=".35"/>
+            <circle cx="14.7" cy="21.6" r="1.9" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">LUMEN<span>3D</span></div>
+          <div class="brand-sub">3D RAY OPTICS</div>
+        </div>
+      </div>
+
+      <div class="scene-meta">
+        <span class="scene-dot" id="scene-dot" title="场景尚未保存到文件"></span>
+        <input id="scene-name" class="scene-name" value="未命名场景" maxlength="60" spellcheck="false" aria-label="场景名称" />
+        <span class="saved-indicator" id="saved-indicator">自动保存</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="history-group">
+          <button class="icon-btn" id="btn-undo" data-icon="undo" title="撤销 (Ctrl+Z)"></button>
+          <button class="icon-btn" id="btn-redo" data-icon="redo" title="重做 (Ctrl+Shift+Z)"></button>
+        </div>
+        <span class="top-sep"></span>
+        <button class="tb-btn" id="btn-presets"><span data-icon="layers"></span><span>示例</span><span class="chev" data-icon="chevron"></span></button>
+        <button class="tb-btn" id="btn-new" title="新建文件 (Ctrl+N)"><span data-icon="plus"></span><span>新建</span></button>
+        <button class="tb-btn" id="btn-open" title="打开文件 (Ctrl+O)"><span data-icon="folder"></span><span>打开</span></button>
+        <button class="tb-btn primary" id="btn-save" title="保存到文件 (Ctrl+S)"><span data-icon="save"></span><span>保存</span></button>
+        <button class="icon-btn" id="btn-export" data-icon="camera" title="导出与截图"></button>
+        <button class="icon-btn" id="btn-settings" data-icon="sliders" title="性能与显示阈值"></button>
+        <button class="icon-btn" id="btn-help" data-icon="help" title="帮助与快捷键"></button>
+        <button class="icon-btn mobile-only" id="btn-inspector" data-icon="layers" title="场景设置"></button>
+      </div>
+    </header>
+
+    <aside class="panel palette" id="palette">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">LIBRARY</div>
+          <h2>元件库</h2>
+        </div>
+        <div class="palette-actions">
+          <span class="count-badge" id="tool-count">26</span>
+          <button class="icon-btn small palette-collapse" id="btn-palette-collapse" data-icon="chevronLeft" title="收起元件库" aria-label="收起元件库"></button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" data-icon="focus"></span>
+        <input type="search" id="tool-search" placeholder="搜索元件…" autocomplete="off" />
+        <kbd>/</kbd>
+      </div>
+      <div class="tool-groups" id="tool-groups"></div>
+      <div class="palette-foot">
+        <span class="drag-glyph">⠿</span>
+        <span>拖入画布放置，点击快速添加</span>
+      </div>
+    </aside>
+    <button class="palette-tab" id="btn-palette-reopen" title="展开元件库" aria-label="展开元件库">
+      <span data-icon="chevronRight"></span><span>元件库</span>
+    </button>
+
+    <aside class="ai-dock" id="ai-dock" aria-label="AI 光路助手">
+      <div class="ai-head">
+        <div class="ai-brand">
+          <span class="ai-orb"></span>
+          <div class="ai-brand-text">
+            <b>AI 光路助手</b>
+            <span id="ai-status">配置模型后开始</span>
+          </div>
+        </div>
+        <div class="ai-head-actions">
+          <button class="icon-btn small" id="ai-clear" data-icon="reset" title="清空对话" aria-label="清空对话"></button>
+          <button class="icon-btn small" id="ai-settings-toggle" data-icon="sliders" title="模型设置" aria-label="模型设置"></button>
+          <button class="icon-btn small ai-collapse-btn" id="ai-collapse" data-icon="chevron" title="折叠/展开助手" aria-label="折叠或展开 AI 助手"></button>
+        </div>
+      </div>
+      <div class="ai-body">
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-intro">
+            <b>告诉我要实现的光路目标</b>
+            <p>我会通过工具一步一步修改画布：添加、移动、旋转、改参数，并检查光线是否到达检测屏。每一步都会留下操作记录。AI 只能调用光路工具，不能读写或修改程序文件。</p>
+          </div>
+          <div class="ai-suggestions">
+            <button data-ai-prompt="在当前光路末端加一个检测屏，检查光斑位置">加一个检测屏</button>
+            <button data-ai-prompt="搭一个开普勒望远镜，焦距分别用 20 cm 和 10 cm">搭开普勒望远镜</button>
+            <button data-ai-prompt="把当前场景里的理想透镜焦距改成 20 cm">改透镜焦距</button>
+          </div>
+        </div>
+        <div class="ai-settings" id="ai-settings" hidden>
+          <div class="ai-settings-head">
+            <b>模型连接</b>
+            <button class="icon-btn small" id="ai-settings-close" data-icon="close" title="关闭设置" aria-label="关闭设置"></button>
+          </div>
+          <label class="ai-field">
+            <span>API 地址</span>
+            <input id="ai-endpoint" type="text" spellcheck="false" placeholder="https://api.deepseek.com/chat/completions" />
+          </label>
+          <label class="ai-field">
+            <span>模型</span>
+            <input id="ai-model" type="text" list="ai-model-options" spellcheck="false" placeholder="deepseek-chat" />
+            <datalist id="ai-model-options"></datalist>
+          </label>
+          <label class="ai-field">
+            <span>API Key</span>
+            <input id="ai-key" type="password" autocomplete="off" placeholder="sk-..." />
+          </label>
+          <div class="ai-model-detect">
+            <button class="ai-detect" id="ai-detect-models" type="button">用 Key 检测可用模型</button>
+            <span id="ai-model-status" class="ai-model-status"></span>
+          </div>
+          <label class="ai-check">
+            <input id="ai-autofocus" type="checkbox" />
+            <span>每次添加元件后自动聚焦</span>
+          </label>
+          <div class="ai-settings-note">Key 只保存在当前浏览器 localStorage，不会写入仓库。公开部署请改用服务端代理，不要向网页下发 Key。AI 只能调用光路工具，不能读写或修改程序文件。</div>
+          <button class="ai-save" id="ai-settings-save">保存并开始</button>
+        </div>
+        <form class="ai-compose" id="ai-form">
+          <textarea id="ai-input" rows="2" placeholder="例如：在现有光路中加一个分束镜，然后把反射光导向右侧检测屏" spellcheck="false"></textarea>
+          <div class="ai-compose-foot">
+            <span>Enter 发送 · Shift+Enter 换行</span>
+            <div class="ai-compose-actions">
+              <button class="ai-stop" id="ai-stop" type="button" hidden>停止</button>
+              <button class="ai-send" id="ai-send" type="submit">发送</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <aside class="detector-dock" id="detector-dock" aria-label="光斑观察">
+      <div class="detector-drag-handle" id="detector-drag-handle">
+        <div class="detector-title">
+          <span class="eyebrow">DETECTOR</span>
+          <b>光斑观察</b>
+        </div>
+        <div class="detector-head-actions">
+          <span class="detector-scale" id="detector-scale"></span>
+          <button class="icon-btn small detector-collapse" id="detector-collapse" data-icon="chevron" title="折叠/展开光斑观察" aria-label="折叠或展开光斑观察"></button>
+        </div>
+      </div>
+      <div class="detector-body">
+        <div class="detector-toolbar">
+          <select id="detector-select" aria-label="选择检测屏"></select>
+          <span class="detector-hint">独立视角</span>
+        </div>
+        <div class="detector-zoom">
+          <button id="detector-zoom-out" type="button" title="缩小">−</button>
+          <label class="detector-zoom-field" title="手动输入缩放比例">
+            <input id="detector-zoom-input" type="number" min="1" max="50" step="0.1" value="1.0" aria-label="缩放比例" />
+            <span>×</span>
+          </label>
+          <button id="detector-zoom-in" type="button" title="放大">＋</button>
+          <button id="detector-view-reset" type="button" title="复位视野和坐标轴">复位</button>
+          <span class="detector-zoom-hint">滚轮缩放</span>
+        </div>
+        <div class="detector-tools">
+          <button type="button" class="detector-tool active" data-detector-tool="pan" title="拖动平移坐标轴，或拖动已选标注">移动</button>
+          <button type="button" class="detector-tool" data-detector-tool="circle" title="拖动绘制圆形标注">圆</button>
+          <button type="button" class="detector-tool" data-detector-tool="rect" title="拖动绘制矩形标注">框</button>
+          <button type="button" class="detector-tool-action" id="detector-mark-delete" title="删除选中标注">删</button>
+          <button type="button" class="detector-tool-action" id="detector-mark-clear" title="清空当前检测屏标注">清空</button>
+          <span class="detector-tools-hint" id="detector-tools-hint">拖动平移 · 点击选中标注</span>
+        </div>
+        <div class="detector-canvas-wrap" id="detector-canvas-wrap">
+          <canvas id="detector-canvas" width="480" height="360"></canvas>
+        </div>
+        <div class="detector-meta" id="detector-meta"></div>
+      </div>
+      <div class="detector-resizer" id="detector-resizer" title="拖动调整窗口大小"></div>
+    </aside>
+
+    <aside class="panel inspector" id="inspector">
+      <div id="inspector-content"></div>
+    </aside>
+
+    <div class="view-tools" id="view-tools">
+      <div class="view-seg" role="group" aria-label="视角">
+        <button class="view-btn active" data-view="perspective" title="透视视角">透视</button>
+        <button class="view-btn" data-view="top" title="顶视图">顶</button>
+        <button class="view-btn" data-view="front" title="前视图">前</button>
+        <button class="view-btn" data-view="side" title="侧视图">侧</button>
+      </div>
+      <div class="view-seg view-toggles">
+        <button class="icon-btn toggle active" data-toggle="grid" title="网格 (G)"><span data-icon="grid"></span></button>
+        <button class="icon-btn toggle active" data-toggle="labels" title="标签 (L)"><span data-icon="eye"></span></button>
+        <button class="icon-btn toggle active" data-toggle="rays" title="光线">✦</button>
+        <button class="icon-btn toggle active" data-toggle="glow" title="辉光">◉</button>
+      </div>
+      <button class="icon-btn" id="btn-reset-view" title="重置视角" data-icon="reset"></button>
+    </div>
+
+    <div class="transform-dock" id="transform-dock">
+      <button class="dock-btn active" data-mode="translate"><span data-icon="move"></span><span>移动</span><kbd>W</kbd></button>
+      <button class="dock-btn" data-mode="rotate"><span data-icon="rotate"></span><span>旋转</span><kbd>E</kbd></button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn" id="btn-focus"><span data-icon="focus"></span><span>聚焦</span><kbd>F</kbd></button>
+      <button class="dock-btn danger" id="btn-delete"><span data-icon="trash"></span><span>删除</span><kbd>Del</kbd></button>
+    </div>
+
+    <div class="empty-hint" id="empty-hint">
+      <div class="empty-orbit">
+        <span></span><span></span><span></span>
+        <div class="empty-core"></div>
+      </div>
+      <h3>从一束光开始</h3>
+      <p>从左侧拖入光学元件，或载入一个示例场景。<br/>左键旋转 · 右键平移 · 滚轮缩放</p>
+      <button class="ghost-btn" id="empty-preset">浏览示例</button>
+    </div>
+
+    <div class="statusbar">
+      <div class="status-left">
+        <span class="status-pill"><i class="live-dot"></i><span id="status-mode">空闲</span></span>
+        <span class="status-sep"></span>
+        <span id="status-hint">拖拽或点击元件以添加 · 拖动元件移动，Shift+拖动改变高度，Alt+拖动旋转</span>
+      </div>
+      <div class="status-right">
+        <span><b id="stat-objects">0</b> 元件</span>
+        <span><b id="stat-rays">0</b> 线段</span>
+        <span><b id="stat-fps">—</b> FPS</span>
+        <span class="scale-chip">1 格 = 1 cm</span>
+      </div>
+    </div>
+
+    <div class="popover preset-menu" id="preset-menu">
+      <div class="popover-head">
+        <div><div class="eyebrow">SCENES</div><h3>示例场景</h3></div>
+        <button class="icon-btn small" data-close="preset-menu" data-icon="close"></button>
+      </div>
+      <div class="preset-list" id="preset-list"></div>
+      <div class="popover-foot">载入示例会替换当前场景，可用 Ctrl+Z 撤销。</div>
+    </div>
+
+    <div class="popover export-menu" id="export-menu">
+      <div class="popover-head">
+        <div><div class="eyebrow">EXPORT</div><h3>导出</h3></div>
+        <button class="icon-btn small" data-close="export-menu" data-icon="close"></button>
+      </div>
+      <button class="menu-row" id="btn-export-png"><span data-icon="camera"></span><span><b>场景截图</b><small>PNG，不含界面元素</small></span></button>
+      <button class="menu-row" id="btn-export-json"><span data-icon="save"></span><span><b>场景文件</b><small>可再次导入的 JSON</small></span></button>
+      <button class="menu-row" id="btn-export-csv"><span data-icon="detector"></span><span><b>检测屏数据</b><small>光斑坐标与波长 CSV</small></span></button>
+      <div class="popover-foot">所有数据均在本地生成，不会上传。</div>
+    </div>
+
+    <div class="drop-overlay" id="drop-overlay">
+      <div class="drop-card">
+        <div class="drop-icon">＋</div>
+        <div><b id="drop-title">放置元件</b><span>松开鼠标完成放置</span></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack"></div>
+    <input type="file" id="file-input" accept=".json,application/json" hidden />
+  </div>
+  <script>/*__JS__*/</script>
+</body>
+</html>
